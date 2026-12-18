@@ -68,7 +68,8 @@ def normalize(data):
             section.remove(codec)
     if inventory(root) != before:
         raise ValueError("codec inventory changed")
-    ET.indent(root, space="    ")
+    if hasattr(ET, "indent"):
+        ET.indent(root, space="    ")
     notice = (b'<?xml version="1.0" encoding="utf-8"?>\n'
               b'<!-- Derived from the preserved vendor inventory; only duplicate names merged.\n'
               b'     Copyright (C) 2012 The Android Open Source Project, Apache-2.0. -->\n')
